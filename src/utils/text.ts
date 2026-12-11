@@ -3,6 +3,21 @@
  * date countdowns, file size formatting, and lightweight safe markdown HTML rendering.
  */
 
+export function safeHttpUrl(raw?: string): string | undefined {
+  if (!raw) return undefined
+  const trimmed = raw.trim()
+  if (!trimmed) return undefined
+  try {
+    const parsed = new URL(trimmed)
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.href
+    }
+  } catch {
+    return undefined
+  }
+  return undefined
+}
+
 export function normalizeVi(value: string): string {
   return value
     .normalize('NFD')

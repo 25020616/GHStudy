@@ -18,7 +18,7 @@ import type {
   Subject,
 } from '../types'
 import { deleteFileBlob, saveFileBlob } from '../utils/fileVault'
-import { guessMaterialCategoryFromFile } from '../utils/text'
+import { guessMaterialCategoryFromFile, safeHttpUrl } from '../utils/text'
 
 const STORAGE_KEY = 'giahuy.studyvault.v1'
 const SETTINGS_KEY = 'giahuy.studyvault.settings.v1'
@@ -377,7 +377,9 @@ export function useStudyStore() {
     setState({
       semesters: backup.semesters,
       subjects: backup.subjects,
-      materials: backup.materials ?? [],
+      materials: (backup.materials ?? []).map(item => (
+        item.url ? { ...item, url: safeHttpUrl(item.url) } : item
+      )),
       assignments: backup.assignments ?? [],
       flashcards: backup.flashcards ?? [],
       sessions: backup.sessions ?? [],

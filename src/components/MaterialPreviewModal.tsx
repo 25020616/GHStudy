@@ -15,7 +15,7 @@ import {
 } from 'lucide-react'
 import type { MaterialCategory, MaterialItem, ReadingStatus, Subject } from '../types'
 import { getFileBlob } from '../utils/fileVault'
-import { formatBytes } from '../utils/text'
+import { formatBytes, safeHttpUrl } from '../utils/text'
 import { Button, Modal, SegmentedPills } from './ui'
 
 function renderInlineMarkdown(text: string): ReactNode[] {
@@ -361,24 +361,33 @@ export function MaterialPreviewModal({
             </div>
           )}
 
-          {material.kind === 'link' && (
-            <div className="p-5 rounded-2xl bg-[var(--subtle)]/60 border border-[var(--line)] grid gap-3">
-              <p className="text-sm leading-relaxed">{material.summary}</p>
-              <code className="text-xs px-3 py-2 rounded-lg bg-[var(--surface)] border border-[var(--line)] break-all">
-                {material.url}
-              </code>
-              <div className="flex gap-2">
-                <a
-                  href={material.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="button button-primary"
-                >
-                  Mở liên kết trong tab mới <ExternalLink size={15} />
-                </a>
+          {material.kind === 'link' && (() => {
+            const safeLink = safeHttpUrl(material.url)
+            return (
+              <div className="p-5 rounded-2xl bg-[var(--subtle)]/60 border border-[var(--line)] grid gap-3">
+                <p className="text-sm leading-relaxed">{material.summary}</p>
+                <code className="text-xs px-3 py-2 rounded-lg bg-[var(--surface)] border border-[var(--line)] break-all">
+                  {material.url}
+                </code>
+                <div className="flex gap-2">
+                  {safeLink ? (
+                    <a
+                      href={safeLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="button button-primary"
+                    >
+                      Mở liên kết trong tab mới <ExternalLink size={15} />
+                    </a>
+                  ) : (
+                    <span className="text-xs text-[var(--muted)]">
+                      Liên kết bị chặn vì không dùng giao thức http/https an toàn.
+                    </span>
+                  )}
+                </div>
               </div>
-            </div>
-          )}
+            )
+          })()}
 
           {material.kind === 'file' && (
             <div className="grid gap-3">

@@ -422,7 +422,7 @@ export function App() {
                 )}
 
                 <div className="popover-sep" />
-                <LinkButton variant="quiet" href="https://giahuydevtrai.online/" target="_blank" rel="noopener">
+                <LinkButton variant="quiet" href="https://giahuydevtrai.online/" target="_blank" rel="noopener noreferrer">
                   giahuydevtrai.online <ArrowUpRight size={13} />
                 </LinkButton>
               </Popover>
@@ -660,7 +660,7 @@ export function App() {
           <button type="button" onClick={() => setDialog({ type: 'settings' })}>
             Sao lưu dữ liệu
           </button>
-          <a href="https://giahuydevtrai.online/" target="_blank" rel="noopener">
+          <a href="https://giahuydevtrai.online/" target="_blank" rel="noopener noreferrer">
             giahuydevtrai.online <ArrowUpRight size={12} />
           </a>
         </div>

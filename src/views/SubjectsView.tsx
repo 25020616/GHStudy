@@ -32,7 +32,7 @@ import type {
   Subject,
 } from '../types'
 import { playTapticTick } from '../utils/taptic'
-import { daysUntil, formatBytes, formatDateVi, normalizeVi } from '../utils/text'
+import { daysUntil, formatBytes, formatDateVi, normalizeVi, safeHttpUrl } from '../utils/text'
 import { IPhoneSubjectWheel } from '../components/IPhoneSubjectWheel'
 import { Button, Card, PageHeading, SUBJECT_TONES, SegmentedPills, SubjectIcon, ease } from '../components/ui'
 
@@ -538,9 +538,9 @@ export function SubjectsView({
                             </div>
 
                             <div className="flex items-center gap-1.5">
-                              {mat.kind === 'link' && mat.url && (
+                              {mat.kind === 'link' && safeHttpUrl(mat.url) && (
                                 <a
-                                  href={mat.url}
+                                  href={safeHttpUrl(mat.url)}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="button button-quiet button-sm"
